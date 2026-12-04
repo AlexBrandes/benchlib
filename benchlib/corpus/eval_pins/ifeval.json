@@ -1,0 +1,23 @@
+{
+ "ifeval-input": {
+  "name": "ifeval_input_data.jsonl",
+  "url": "https://raw.githubusercontent.com/google-research/google-research/e6890f85757dd84e27ca6df2dd30651dafad28e0/instruction_following_eval/data/input_data.jsonl",
+  "sha256": "67ffeee0fcb87c317c5b08a2de85557b4a7e96ada6178aa645b4954fe4b53d49",
+  "rows": 541,
+  "license": "Apache-2.0"
+ },
+ "ifeval-gpt4-responses": {
+  "name": "ifeval_input_response_data_gpt4_20231107_145030.jsonl",
+  "url": "https://raw.githubusercontent.com/google-research/google-research/e6890f85757dd84e27ca6df2dd30651dafad28e0/instruction_following_eval/data/input_response_data_gpt4_20231107_145030.jsonl",
+  "sha256": "0cff1d1469b774e80296bee20ca696894df35f3c6d6539f2c886d67c07599dcb",
+  "rows": 541,
+  "license": "Apache-2.0"
+ },
+ "ifeval-punkt-tab": {
+  "name": "nltk_punkt_tab.zip",
+  "url": "https://raw.githubusercontent.com/nltk/nltk_data/4f15a3d89eefe9748ec1c05be495d91289197155/packages/tokenizers/punkt_tab.zip",
+  "sha256": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+  "rows": null,
+  "license": "Apache-2.0"
+ }
+}

@@ -1,0 +1,175 @@
+{
+ "content_sha256": "2376d8b89091376f39eef1f289425b7879f851eb90e0d7c3f26ad406dd579dd7",
+ "default_split": "pilot",
+ "note": "Fixture suite for the quality-trial backport selftest: four deterministic kinds, pilot + confirm splits. Not a study instrument; scoring-contract fixture.",
+ "sampling": {
+  "max_tokens": 64,
+  "request_timeout_s": 5.0,
+  "temperature": 0.0
+ },
+ "seed": 20261029,
+ "suite_id": "qtrial-selftest-v1",
+ "tasks": [
+  {
+   "check": {
+    "gold": 5,
+    "type": "numeric"
+   },
+   "id": "numeric-0000",
+   "kind": "numeric",
+   "prompt": "Question: A garage has 3 cars. Two more cars arrive. How many cars are in the garage?\nReason briefly, then give the final answer on the last line exactly as ANSWER: <number>.\n",
+   "split": "pilot"
+  },
+  {
+   "check": {
+    "gold": 3,
+    "type": "numeric"
+   },
+   "id": "numeric-0001",
+   "kind": "numeric",
+   "prompt": "Question: 7 loaves minus 4 loaves, how many loaves?\nFinal line exactly ANSWER: <number>.\n",
+   "split": "pilot"
+  },
+  {
+   "check": {
+    "canonical_body": "    for i, a in enumerate(numbers):\n        for b in numbers[i + 1:]:\n            if abs(a - b) < threshold:\n                return True\n    return False",
+    "entry": "has_close_elements",
+    "test": "def check(candidate):\n    assert candidate([1.0, 2.8, 3.0, 4.0, 5.0], 0.3) == True\n    assert candidate([1.0, 2.0, 3.0], 0.5) == False\n    assert candidate([1.0, 5.0, 8.0, 11.0], 0.7) == False\n",
+    "timeout_s": 3.0,
+    "type": "python_tests"
+   },
+   "id": "code-0000",
+   "kind": "python_tests",
+   "prompt": "Implement has_close_elements(numbers, threshold): return True if any two distinct elements are closer than threshold.\n",
+   "source_prefix": "def has_close_elements(numbers, threshold):\n",
+   "split": "pilot"
+  },
+  {
+   "check": {
+    "canonical_body": "    return a + b",
+    "entry": "add_two",
+    "test": "def check(candidate):\n    assert candidate(2, 3) == 5\n    assert candidate(-1, 1) == 0\n",
+    "timeout_s": 3.0,
+    "type": "python_tests"
+   },
+   "id": "code-0001",
+   "kind": "python_tests",
+   "prompt": "Implement add_two(a, b) returning a + b.\n",
+   "source_prefix": "def add_two(a, b):\n",
+   "split": "pilot"
+  },
+  {
+   "check": {
+    "gold": {
+     "city": "Paris",
+     "population": 2161
+    },
+    "type": "json_object"
+   },
+   "id": "json-0000",
+   "kind": "json_object",
+   "prompt": "Reply with exactly one JSON object describing the city: keys city (string) and population (integer); Paris, 2161.\n",
+   "split": "pilot"
+  },
+  {
+   "check": {
+    "gold": {
+     "count": 7,
+     "ok": true
+    },
+    "type": "json_object"
+   },
+   "id": "json-0001",
+   "kind": "json_object",
+   "prompt": "Reply with exactly one JSON object: keys ok (boolean) and count (integer); ok true, count 7.\n",
+   "split": "pilot"
+  },
+  {
+   "check": {
+    "facts": {
+     "close": "17:00",
+     "location": "High Street",
+     "open": "09:00",
+     "staff": "12",
+     "subject": "clinic"
+    },
+    "max_words": 40,
+    "type": "controlled_summary"
+   },
+   "id": "prose-0000",
+   "kind": "controlled_summary",
+   "prompt": "Summarize the clinic in one controlled sentence: <subject> opens at <open>, closes at <close>, is located on <location>, and employs <staff> people.\n",
+   "split": "pilot"
+  },
+  {
+   "check": {
+    "facts": {
+     "close": "20:00",
+     "location": "Maple Avenue",
+     "open": "08:30",
+     "staff": "8",
+     "subject": "library"
+    },
+    "max_words": 40,
+    "type": "controlled_summary"
+   },
+   "id": "prose-0001",
+   "kind": "controlled_summary",
+   "prompt": "Summarize the library in one controlled sentence: <subject> opens at <open>, closes at <close>, is located on <location>, and employs <staff> people.\n",
+   "split": "pilot"
+  },
+  {
+   "check": {
+    "gold": 12,
+    "type": "numeric"
+   },
+   "id": "numeric-0100",
+   "kind": "numeric",
+   "prompt": "Question: 6 birds, 6 more join. How many birds?\nFinal line exactly ANSWER: <number>.\n",
+   "split": "confirm"
+  },
+  {
+   "check": {
+    "canonical_body": "    return 2 * x",
+    "entry": "double",
+    "test": "def check(candidate):\n    assert candidate(3) == 6\n",
+    "timeout_s": 3.0,
+    "type": "python_tests"
+   },
+   "id": "code-0100",
+   "kind": "python_tests",
+   "prompt": "Implement double(x) returning 2*x.\n",
+   "source_prefix": "def double(x):\n",
+   "split": "confirm"
+  },
+  {
+   "check": {
+    "gold": {
+     "total": 99
+    },
+    "type": "json_object"
+   },
+   "id": "json-0100",
+   "kind": "json_object",
+   "prompt": "Reply with exactly one JSON object: key total (integer), 99.\n",
+   "split": "confirm"
+  },
+  {
+   "check": {
+    "facts": {
+     "close": "22:00",
+     "location": "Canal Road",
+     "open": "06:00",
+     "staff": "30",
+     "subject": "depot"
+    },
+    "max_words": 40,
+    "type": "controlled_summary"
+   },
+   "id": "prose-0100",
+   "kind": "controlled_summary",
+   "prompt": "Summarize the depot in one controlled sentence: <subject> opens at <open>, closes at <close>, is located on <location>, and employs <staff> people.\n",
+   "split": "confirm"
+  }
+ ]
+}

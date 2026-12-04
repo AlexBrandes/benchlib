@@ -1,0 +1,6 @@
+{
+ "ruler-squad-dev-v2": {"name": "ruler_squad_dev-v2.0.json", "url": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json", "sha256": "80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8", "rows": null},
+ "ruler-hotpotqa-dev-distractor": {"name": "ruler_hotpot_dev_distractor_v1.json", "url": "https://huggingface.co/datasets/namlh2004/hotpotqa/resolve/7e54db4656209750ff487f6fdf8e39a66dba136b/hotpot_dev_distractor_v1.json", "sha256": "e3da074df24e8369009918aa5cdbdd254dadcde4c63f7569d36afd6f2268caa8", "rows": null},
+ "ruler-english-words": {"name": "ruler_english_words.json", "url": "https://media.githubusercontent.com/media/NVIDIA/RULER/db43f92ff634bbce1c33d1fb15858aec4bba509a/scripts/data/synthetic/json/english_words.json", "sha256": "affcd6d45fdf3cc843d585c99c97ad615094e760e6c4756b654bab6c73bc2eca", "rows": null},
+ "ruler-punkt-tab": {"name": "nltk_data_punkt_tab.zip", "url": "https://raw.githubusercontent.com/nltk/nltk_data/4f15a3d89eefe9748ec1c05be495d91289197155/packages/tokenizers/punkt_tab.zip", "sha256": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106", "rows": null}
+}

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "benchlib"
+version = "0.1.0"
+description = "Reproducible, receipt-backed benchmarks for LLM inference servers"
+readme = "README.md"
+license = {text = "MIT AND Apache-2.0"}
+authors = [{name = "Alex Brandes"}]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["llm", "benchmark", "inference", "vllm", "serving", "evaluation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: System :: Benchmark",
+]
+
+[project.urls]
+Repository = "https://github.com/AlexBrandes/benchlib"
+Issues = "https://github.com/AlexBrandes/benchlib/issues"
+
+[project.optional-dependencies]
+# IFEval's scorer fails closed at any other nltk/langdetect/immutabledict
+# version: its results depend on the exact tokenizer and language detector.
+evals = ["nltk==3.10.4", "langdetect==1.0.9", "immutabledict==4.3.1", "tokenizers>=0.15"]
+
+[project.scripts]
+benchlib = "benchlib.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["benchlib*"]
+exclude = ["benchlib.tests*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.jsonl", "*.txt", "*.md", "*.mjs", "*.sh", "*.png", "*.jpg", "*.mp4", "LICENSE*"]

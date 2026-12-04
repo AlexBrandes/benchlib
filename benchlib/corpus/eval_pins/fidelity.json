@@ -1,0 +1,114 @@
+{
+ "fidelity-dolly": {
+  "name": "databricks-dolly-15k.jsonl",
+  "url": "https://huggingface.co/datasets/databricks/databricks-dolly-15k/resolve/bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a/databricks-dolly-15k.jsonl",
+  "sha256": "2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec",
+  "rows": 15011,
+  "license": "CC BY-SA 3.0"
+ },
+ "fidelity-math500": {
+  "name": "math500_test.jsonl",
+  "url": "https://huggingface.co/datasets/HuggingFaceH4/MATH-500/resolve/6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be/test.jsonl",
+  "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+  "rows": 500,
+  "license": "MIT"
+ },
+ "fidelity-mbpp": {
+  "name": "mbpp.jsonl",
+  "url": "https://raw.githubusercontent.com/google-research/google-research/f82046ba5aabbbb427dbfd38a254d26bff08b533/mbpp/mbpp.jsonl",
+  "sha256": "ccf64ceae9c5403bf50a044cb6d505bfd2a2963ee58338ba268fd65beab92a9f",
+  "rows": 974,
+  "license": "CC BY 4.0"
+ },
+ "fidelity-bfcl-simple": {
+  "name": "BFCL_v4_simple_python.json",
+  "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_python.json",
+  "sha256": "82dd63ba502eb2520c6b5d1d9a5c4b590e03ff261565175561f6228a367d1991",
+  "rows": 400,
+  "license": "Apache-2.0"
+ },
+ "fidelity-bfcl-multiple": {
+  "name": "BFCL_v4_multiple.json",
+  "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_multiple.json",
+  "sha256": "aef168155ebd74b7ac2401198b201343bc7d16d7a3d7e0d4e6d8ee82c6969b2a",
+  "rows": 200,
+  "license": "Apache-2.0"
+ },
+ "fidelity-wikitext2": {
+  "name": "wikitext-2-raw-v1.zip",
+  "url": "https://huggingface.co/datasets/ggml-org/ci/resolve/927b3642933080f1b0e811e2f916e14c292992f9/wikitext-2-raw-v1.zip",
+  "sha256": "ef7edb566e3e2b2d31b29c1fdb0c89a4cc683597484c3dc2517919c615435a11",
+  "rows": null,
+  "license": "CC BY-SA 3.0 (the llama.cpp scripts/get-wikitext-2.sh copy)"
+ },
+ "fidelity-mgsm-bn": {
+  "name": "mgsm_bn.tsv",
+  "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_bn.tsv",
+  "sha256": "6b00bc7cc635547e866989284afa924d789b5affa2eb8de623c385dd943ad977",
+  "rows": null,
+  "license": "CC BY-SA 4.0"
+ },
+ "fidelity-mgsm-de": {
+  "name": "mgsm_de.tsv",
+  "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_de.tsv",
+  "sha256": "4dfea30fede44b813e2e496f5f0534049e83c7cc8aed6e00600b30ec62053626",
+  "rows": null,
+  "license": "CC BY-SA 4.0"
+ },
+ "fidelity-mgsm-es": {
+  "name": "mgsm_es.tsv",
+  "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_es.tsv",
+  "sha256": "5bd27ebdf00140cec845c5298dc17715f5cd57d8edda6df1976db40bf3f0750a",
+  "rows": null,
+  "license": "CC BY-SA 4.0"
+ },
+ "fidelity-mgsm-fr": {
+  "name": "mgsm_fr.tsv",
+  "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_fr.tsv",
+  "sha256": "36207c1c03fd7cd3ea491441eb755408199f94e4a647851df531bbaedc99d606",
+  "rows": null,
+  "license": "CC BY-SA 4.0"
+ },
+ "fidelity-mgsm-ja": {
+  "name": "mgsm_ja.tsv",
+  "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_ja.tsv",
+  "sha256": "59a2b50debe77981fd784cb3b2bef1505e3abf2a37116dc9d7a366ab029b4637",
+  "rows": null,
+  "license": "CC BY-SA 4.0"
+ },
+ "fidelity-mgsm-ru": {
+  "name": "mgsm_ru.tsv",
+  "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_ru.tsv",
+  "sha256": "6bd30fd2e80c5bac23f566fb4ae0e6a55a19578401fbf9a01fb21beb3645fef8",
+  "rows": null,
+  "license": "CC BY-SA 4.0"
+ },
+ "fidelity-mgsm-sw": {
+  "name": "mgsm_sw.tsv",
+  "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_sw.tsv",
+  "sha256": "2bac828d77229e65d7c7197b1ad4a2cb5b1fe99b163f2cbdd66501de6a2115c4",
+  "rows": null,
+  "license": "CC BY-SA 4.0"
+ },
+ "fidelity-mgsm-te": {
+  "name": "mgsm_te.tsv",
+  "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_te.tsv",
+  "sha256": "dd6b1452c244bb2e4ba254c01ea84137f80c1cefc57d69c23b0ed88b9c0f36b7",
+  "rows": null,
+  "license": "CC BY-SA 4.0"
+ },
+ "fidelity-mgsm-th": {
+  "name": "mgsm_th.tsv",
+  "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_th.tsv",
+  "sha256": "f3932dc5ad8e9d0ea82b017adc1e1461dd647af861e7166d6741986602a0cfd6",
+  "rows": null,
+  "license": "CC BY-SA 4.0"
+ },
+ "fidelity-mgsm-zh": {
+  "name": "mgsm_zh.tsv",
+  "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_zh.tsv",
+  "sha256": "b2fa63151022370a0de1f4211c8c284eae74b0f5a3b003b1d5982c0d4a73f661",
+  "rows": null,
+  "license": "CC BY-SA 4.0"
+ }
+}

@@ -1,0 +1,23 @@
+benchlib is MIT-licensed; see LICENSE. It includes or ports the following work,
+each under its own terms. Apache-2.0 material keeps its license; the full text
+is in LICENSE-APACHE-2.0 and in each vendored directory.
+
+Protocol
+- sparkDash (https://github.com/MiaAI-Lab/sparkDash), Apache-2.0. The decode
+  and prefill benchmark protocol in benchlib/workloads/sparkdash_protocol.py
+  (prompts, request bodies, warm-ups, repeat counts and rate formulas) is
+  ported from commit 3e6d4ef and stays under Apache-2.0.
+
+Vendored code and data (benchlib/vendor/, each with SOURCE.md and its license)
+- IFEval reference implementation (google-research), Apache-2.0: ifeval/.
+- RULER (NVIDIA), Apache-2.0, with NLTK's punkt tokenizer (Apache-2.0) and
+  wonderwords' word lists (MIT): ruler/.
+- EvalPlus HumanEval+ runner, Apache-2.0: humanevalplus/.
+- MTPLX benchmark prompt suites (https://github.com/youssofal/MTPLX),
+  Apache-2.0, byte-identical copies: mtplx_prompts/.
+
+Datasets
+- GSM8K, HumanEval, GPQA Diamond, MMLU, SQuAD 2.0, HotpotQA, Wikitext-2 and
+  the other eval files are not redistributed. benchlib downloads them from
+  their pinned sources and checks their hashes. GPQA asks that its questions
+  not be republished: keep item text out of anything you publish.

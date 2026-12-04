@@ -1,0 +1,929 @@
+{
+ "sparkdash_commit": "3e6d4ef",
+ "prompts": {
+  "structured": {
+   "1": [
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text."
+   ],
+   "2": [
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 1/2)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 2/2)"
+   ],
+   "4": [
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 1/4)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 2/4)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 3/4)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 4/4)"
+   ],
+   "8": [
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 1/8)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 2/8)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 3/8)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 4/8)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 5/8)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 6/8)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 7/8)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 8/8)"
+   ],
+   "40": [
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 1/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 2/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 3/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 4/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 5/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 6/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 7/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 8/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 9/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 10/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 11/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 12/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 13/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 14/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 15/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 16/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 17/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 18/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 19/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 20/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 21/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 22/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 23/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 24/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 25/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 26/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 27/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 28/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 29/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 30/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 31/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 32/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 33/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 34/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 35/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 36/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 37/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 38/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 39/40)",
+    "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 40/40)"
+   ]
+  },
+  "prose": {
+   "1": [
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough."
+   ],
+   "2": [
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 1/2)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 2/2)"
+   ],
+   "4": [
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 1/4)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 2/4)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 3/4)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 4/4)"
+   ],
+   "8": [
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 1/8)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 2/8)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 3/8)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 4/8)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 5/8)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 6/8)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 7/8)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 8/8)"
+   ],
+   "40": [
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 1/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 2/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 3/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 4/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 5/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 6/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 7/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 8/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 9/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 10/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 11/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 12/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 13/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 14/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 15/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 16/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 17/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 18/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 19/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 20/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 21/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 22/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 23/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 24/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 25/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 26/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 27/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 28/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 29/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 30/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 31/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 32/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 33/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 34/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 35/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 36/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 37/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 38/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 39/40)",
+    "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 40/40)"
+   ]
+  },
+  "code": {
+   "1": [
+    "binary_search\ndef binary_search(nums, target) -> int: index of target in a sorted list, or -1.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code."
+   ],
+   "2": [
+    "binary_search\ndef binary_search(nums, target) -> int: index of target in a sorted list, or -1.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "merge_sort\ndef merge_sort(nums) -> list: stable sort of a list of ints, returning a new list.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code."
+   ],
+   "4": [
+    "binary_search\ndef binary_search(nums, target) -> int: index of target in a sorted list, or -1.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "merge_sort\ndef merge_sort(nums) -> list: stable sort of a list of ints, returning a new list.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "lru_cache\nclass LRUCache: get(key) and put(key, value) with a fixed capacity, evicting the least recently used.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "token_bucket\nclass TokenBucket: allow(n) consumes n tokens refilled at a fixed rate, else returns False.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code."
+   ],
+   "8": [
+    "binary_search\ndef binary_search(nums, target) -> int: index of target in a sorted list, or -1.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "merge_sort\ndef merge_sort(nums) -> list: stable sort of a list of ints, returning a new list.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "lru_cache\nclass LRUCache: get(key) and put(key, value) with a fixed capacity, evicting the least recently used.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "token_bucket\nclass TokenBucket: allow(n) consumes n tokens refilled at a fixed rate, else returns False.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "ring_buffer\nclass RingBuffer: push and pop over a fixed-capacity array, raising on overflow and underflow.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "dijkstra\ndef dijkstra(graph, src) -> dict: shortest path weights from src on a non-negative weighted graph.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "edit_distance\ndef edit_distance(a, b) -> int: Levenshtein distance between two strings.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "semver_cmp\ndef semver_cmp(a, b) -> int: compare dotted numeric versions, negative if a < b.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code."
+   ],
+   "40": [
+    "binary_search\ndef binary_search(nums, target) -> int: index of target in a sorted list, or -1.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "merge_sort\ndef merge_sort(nums) -> list: stable sort of a list of ints, returning a new list.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "lru_cache\nclass LRUCache: get(key) and put(key, value) with a fixed capacity, evicting the least recently used.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "token_bucket\nclass TokenBucket: allow(n) consumes n tokens refilled at a fixed rate, else returns False.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "ring_buffer\nclass RingBuffer: push and pop over a fixed-capacity array, raising on overflow and underflow.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "dijkstra\ndef dijkstra(graph, src) -> dict: shortest path weights from src on a non-negative weighted graph.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "edit_distance\ndef edit_distance(a, b) -> int: Levenshtein distance between two strings.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "semver_cmp\ndef semver_cmp(a, b) -> int: compare dotted numeric versions, negative if a < b.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "url_parse\ndef url_parse(url) -> dict: scheme, host, port, path, and query pairs. No extra libraries.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "json_pointer\ndef json_pointer(doc, pointer) -> object: follow an RFC 6901 pointer, or None if missing.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "glob_match\ndef glob_match(pattern, text) -> bool: * and ? wildcards, no character classes.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "csv_parse\ndef csv_parse(text) -> list: rows of fields, honoring double-quoted commas and escaped quotes.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "rle\ndef rle_encode(s) -> str and rle_decode(s) -> str: run-length encoding of single-byte runs.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "top_k\ndef top_k(nums, k) -> list: the k largest ints, unordered, using a bounded heap.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "interval_merge\ndef merge_intervals(spans) -> list: merge overlapping [start, end] pairs.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "topo_sort\ndef topo_sort(nodes, edges) -> list: a valid order, or None if the graph has a cycle.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "bloom_filter\nclass BloomFilter: add(item) and might_contain(item) with two hash functions over a bit array.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "moving_average\nclass MovingAverage: next(x) returns the mean of the last window values.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "retry_backoff\ndef backoff_delays(attempts, base_ms, cap_ms) -> list: exponential delays clipped at the cap.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "base64_encode\ndef b64_encode(data) -> str and b64_decode(text) -> bytes: standard base64, no libraries.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "expr_eval\ndef eval_expr(text) -> int: evaluate non-negative ints with + - * / and parentheses.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "histogram_percentile\ndef percentile(samples, p) -> float: nearest-rank percentile of a list of numbers.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "redact_secrets\ndef redact(text) -> str: replace AWS-looking keys and password= values with ***. Keep the rest.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "chunk_text\ndef chunk_text(text, size) -> list: split into chunks of at most size chars, breaking on spaces when possible.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "route_match\ndef route_match(pattern, path) -> dict or None: /users/:id style params.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "crc32\ndef crc32(data) -> int: IEEE CRC-32 of a bytes object.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "fixed_window\nclass FixedWindow: allow() is True up to limit events per window_s, else False.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "diff_lines\ndef diff_lines(a, b) -> list: line diff as equal/delete/insert ops using a simple LCS.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "infix_postfix\ndef infix_to_postfix(tokens) -> list: shunting-yard for + - * / and parentheses.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "consistent_hash\nclass ConsistentHash: add_node, remove_node, and get_node(key) on a ring of virtual nodes.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "utf8_decode\ndef utf8_decode(data) -> str: decode UTF-8 bytes, replacing invalid sequences with U+FFFD.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "dependency_closure\ndef closure(root, deps) -> list: packages reachable from root, each name once, in visit order.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "[stream 33]\nbinary_search\ndef binary_search(nums, target) -> int: index of target in a sorted list, or -1.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "[stream 34]\nmerge_sort\ndef merge_sort(nums) -> list: stable sort of a list of ints, returning a new list.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "[stream 35]\nlru_cache\nclass LRUCache: get(key) and put(key, value) with a fixed capacity, evicting the least recently used.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "[stream 36]\ntoken_bucket\nclass TokenBucket: allow(n) consumes n tokens refilled at a fixed rate, else returns False.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "[stream 37]\nring_buffer\nclass RingBuffer: push and pop over a fixed-capacity array, raising on overflow and underflow.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "[stream 38]\ndijkstra\ndef dijkstra(graph, src) -> dict: shortest path weights from src on a non-negative weighted graph.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "[stream 39]\nedit_distance\ndef edit_distance(a, b) -> int: Levenshtein distance between two strings.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code.",
+    "[stream 40]\nsemver_cmp\ndef semver_cmp(a, b) -> int: compare dotted numeric versions, negative if a < b.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code."
+   ]
+  },
+  "json": {
+   "1": [
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array."
+   ],
+   "2": [
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 1/2)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 2/2)"
+   ],
+   "4": [
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 1/4)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 2/4)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 3/4)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 4/4)"
+   ],
+   "8": [
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 1/8)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 2/8)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 3/8)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 4/8)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 5/8)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 6/8)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 7/8)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 8/8)"
+   ],
+   "40": [
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 1/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 2/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 3/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 4/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 5/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 6/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 7/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 8/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 9/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 10/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 11/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 12/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 13/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 14/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 15/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 16/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 17/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 18/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 19/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 20/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 21/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 22/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 23/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 24/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 25/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 26/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 27/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 28/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 29/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 30/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 31/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 32/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 33/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 34/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 35/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 36/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 37/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 38/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 39/40)",
+    "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 40/40)"
+   ]
+  }
+ },
+ "prefill_prompt": {
+  "16": {
+   "sha256": "e460aef170cd0fcd314519b73c26b8165c80df2788e546f439251711b4117008",
+   "chars": 90,
+   "head": "[prefill-bench SALT]\nIgnore the filler below. Reply with the single word OK.\n by\nReply OK.",
+   "tail": "[prefill-bench SALT]\nIgnore the filler below. Reply with the single word OK.\n by\nReply OK."
+  },
+  "512": {
+   "sha256": "f8d7b86de83c2c186b41bd077d3a6444472c21d9a7e31f14c93345c7dd7f4a97",
+   "chars": 2158,
+   "head": "[prefill-bench SALT]\nIgnore the filler below. Reply with the single word OK.\n by one that these time they as were we we from would her was you of on is your how what is is on about have into can word like with up said of there if other not on so can and there them for out had into this but this or l",
+   "tail": " but she for or were to word an they it time use into like had with can some if not use time were he word them\nReply OK."
+  },
+  "4096": {
+   "sha256": "5d0c6f47df95c5e142ca96f69307c0429a2a689ecd33826421ec0c0d9903808e",
+   "chars": 17546,
+   "head": "[prefill-bench SALT]\nIgnore the filler below. Reply with the single word OK.\n by one that these time they as were we we from would her was you of on is your how what is is on about have into can word like with up said of there if other not on so can and there them for out had into this but this or l",
+   "tail": " her on will not are we like up word an her like make time as out she she but you word how how to the so be of\nReply OK."
+  },
+  "8192": {
+   "sha256": "350822cdb979ad34c7ce34cd04c1d0a7c4aaaf1ecedbd6431b7762ebd57456f0",
+   "chars": 34974,
+   "head": "[prefill-bench SALT]\nIgnore the filler below. Reply with the single word OK.\n by one that these time they as were we we from would her was you of on is your how what is is on about have into can word like with up said of there if other not on so can and there them for out had into this but this or l",
+   "tail": "t these out up is or at word use will if an said they from on they word which out that have be we on up are to\nReply OK."
+  },
+  "131072": {
+   "sha256": "6db0827b6a916e7b280bb6af195a156f85e65dc228c67cf7b092087065ef1604",
+   "chars": 559571,
+   "head": "[prefill-bench SALT]\nIgnore the filler below. Reply with the single word OK.\n by one that these time they as were we we from would her was you of on is your how what is is on about have into can word like with up said of there if other not on so can and there them for out had into this but this or l",
+   "tail": " but many with for what for each when or will her about the on if to would at with so or or one have make make\nReply OK."
+  }
+ },
+ "repeats": {
+  "1024": 3,
+  "4096": 3,
+  "32768": 3,
+  "32769": 2,
+  "65536": 2,
+  "131072": 2,
+  "131073": 1,
+  "262144": 1
+ },
+ "rate": [
+  {
+   "sample": {
+    "promptTokens": 4096,
+    "ttftMs": 1600,
+    "cachedTokens": 0,
+    "serverPromptMs": null,
+    "serverPromptN": null
+   },
+   "overhead_ms": 100,
+   "result": {
+    "tps": 2730.67,
+    "method": "ttft",
+    "lowConfidence": false
+   }
+  },
+  {
+   "sample": {
+    "promptTokens": 4096,
+    "ttftMs": 1600,
+    "cachedTokens": 96,
+    "serverPromptMs": null,
+    "serverPromptN": null
+   },
+   "overhead_ms": 1000,
+   "result": {
+    "tps": 5000,
+    "method": "ttft",
+    "lowConfidence": true
+   }
+  },
+  {
+   "sample": {
+    "promptTokens": 4096,
+    "ttftMs": 300,
+    "cachedTokens": 0,
+    "serverPromptMs": null,
+    "serverPromptN": null
+   },
+   "overhead_ms": 120,
+   "result": {
+    "tps": 22755.56,
+    "method": "ttft",
+    "lowConfidence": true
+   }
+  },
+  {
+   "sample": {
+    "promptTokens": 4096,
+    "ttftMs": 0,
+    "cachedTokens": 0,
+    "serverPromptMs": null,
+    "serverPromptN": null
+   },
+   "overhead_ms": 50,
+   "result": {
+    "tps": 0,
+    "method": "ttft",
+    "lowConfidence": false,
+    "reason": "No first token was streamed back, so no prefill time was measured"
+   }
+  },
+  {
+   "sample": {
+    "promptTokens": 4096,
+    "ttftMs": 900,
+    "cachedTokens": 4096,
+    "serverPromptMs": null,
+    "serverPromptN": null
+   },
+   "overhead_ms": 50,
+   "result": {
+    "tps": 0,
+    "method": "ttft",
+    "lowConfidence": false,
+    "reason": "The whole prompt was served from the prefix cache, so no prefill was measured"
+   }
+  },
+  {
+   "sample": {
+    "promptTokens": 4096,
+    "ttftMs": 900,
+    "cachedTokens": 0,
+    "serverPromptMs": 800,
+    "serverPromptN": 4000
+   },
+   "overhead_ms": 50,
+   "result": {
+    "tps": 5000,
+    "method": "server",
+    "lowConfidence": false
+   }
+  }
+ ],
+ "decode_bodies": {
+  "structured/1": [
+   {
+    "model": "MODEL",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Count from 1 to 200. Output only the numbers, separated by spaces. No other text."
+     }
+    ],
+    "max_tokens": 400,
+    "temperature": 0,
+    "top_p": 1,
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "thinking": false,
+     "thinking_mode": "disabled"
+    },
+    "min_tokens": 400,
+    "ignore_eos": true,
+    "stop": []
+   }
+  ],
+  "structured/4": [
+   {
+    "model": "MODEL",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 1/4)"
+     }
+    ],
+    "max_tokens": 400,
+    "temperature": 0,
+    "top_p": 1,
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "thinking": false,
+     "thinking_mode": "disabled"
+    },
+    "min_tokens": 400,
+    "ignore_eos": true,
+    "stop": []
+   },
+   {
+    "model": "MODEL",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 2/4)"
+     }
+    ],
+    "max_tokens": 400,
+    "temperature": 0,
+    "top_p": 1,
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "thinking": false,
+     "thinking_mode": "disabled"
+    },
+    "min_tokens": 400,
+    "ignore_eos": true,
+    "stop": []
+   },
+   {
+    "model": "MODEL",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 3/4)"
+     }
+    ],
+    "max_tokens": 400,
+    "temperature": 0,
+    "top_p": 1,
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "thinking": false,
+     "thinking_mode": "disabled"
+    },
+    "min_tokens": 400,
+    "ignore_eos": true,
+    "stop": []
+   },
+   {
+    "model": "MODEL",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Count from 1 to 200. Output only the numbers, separated by spaces. No other text. (stream 4/4)"
+     }
+    ],
+    "max_tokens": 400,
+    "temperature": 0,
+    "top_p": 1,
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "thinking": false,
+     "thinking_mode": "disabled"
+    },
+    "min_tokens": 400,
+    "ignore_eos": true,
+    "stop": []
+   }
+  ],
+  "prose/1": [
+   {
+    "model": "MODEL",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough."
+     }
+    ],
+    "max_tokens": 400,
+    "temperature": 0,
+    "top_p": 1,
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "thinking": false,
+     "thinking_mode": "disabled"
+    },
+    "min_tokens": 400,
+    "ignore_eos": true,
+    "stop": []
+   }
+  ],
+  "prose/4": [
+   {
+    "model": "MODEL",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 1/4)"
+     }
+    ],
+    "max_tokens": 400,
+    "temperature": 0,
+    "top_p": 1,
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "thinking": false,
+     "thinking_mode": "disabled"
+    },
+    "min_tokens": 400,
+    "ignore_eos": true,
+    "stop": []
+   },
+   {
+    "model": "MODEL",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 2/4)"
+     }
+    ],
+    "max_tokens": 400,
+    "temperature": 0,
+    "top_p": 1,
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "thinking": false,
+     "thinking_mode": "disabled"
+    },
+    "min_tokens": 400,
+    "ignore_eos": true,
+    "stop": []
+   },
+   {
+    "model": "MODEL",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 3/4)"
+     }
+    ],
+    "max_tokens": 400,
+    "temperature": 0,
+    "top_p": 1,
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "thinking": false,
+     "thinking_mode": "disabled"
+    },
+    "min_tokens": 400,
+    "ignore_eos": true,
+    "stop": []
+   },
+   {
+    "model": "MODEL",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write a detailed step-by-step explanation of how a hash map works, including collision handling, resizing, and time complexity. Be thorough. (stream 4/4)"
+     }
+    ],
+    "max_tokens": 400,
+    "temperature": 0,
+    "top_p": 1,
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "thinking": false,
+     "thinking_mode": "disabled"
+    },
+    "min_tokens": 400,
+    "ignore_eos": true,
+    "stop": []
+   }
+  ],
+  "code/1": [
+   {
+    "model": "MODEL",
+    "messages": [
+     {
+      "role": "user",
+      "content": "binary_search\ndef binary_search(nums, target) -> int: index of target in a sorted list, or -1.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code."
+     }
+    ],
+    "max_tokens": 400,
+    "temperature": 0,
+    "top_p": 1,
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "thinking": false,
+     "thinking_mode": "disabled"
+    },
+    "min_tokens": 400,
+    "ignore_eos": true,
+    "stop": []
+   }
+  ],
+  "code/4": [
+   {
+    "model": "MODEL",
+    "messages": [
+     {
+      "role": "user",
+      "content": "binary_search\ndef binary_search(nums, target) -> int: index of target in a sorted list, or -1.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code."
+     }
+    ],
+    "max_tokens": 400,
+    "temperature": 0,
+    "top_p": 1,
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "thinking": false,
+     "thinking_mode": "disabled"
+    },
+    "min_tokens": 400,
+    "ignore_eos": true,
+    "stop": []
+   },
+   {
+    "model": "MODEL",
+    "messages": [
+     {
+      "role": "user",
+      "content": "lru_cache\nclass LRUCache: get(key) and put(key, value) with a fixed capacity, evicting the least recently used.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code."
+     }
+    ],
+    "max_tokens": 400,
+    "temperature": 0,
+    "top_p": 1,
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "thinking": false,
+     "thinking_mode": "disabled"
+    },
+    "min_tokens": 400,
+    "ignore_eos": true,
+    "stop": []
+   },
+   {
+    "model": "MODEL",
+    "messages": [
+     {
+      "role": "user",
+      "content": "merge_sort\ndef merge_sort(nums) -> list: stable sort of a list of ints, returning a new list.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code."
+     }
+    ],
+    "max_tokens": 400,
+    "temperature": 0,
+    "top_p": 1,
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "thinking": false,
+     "thinking_mode": "disabled"
+    },
+    "min_tokens": 400,
+    "ignore_eos": true,
+    "stop": []
+   },
+   {
+    "model": "MODEL",
+    "messages": [
+     {
+      "role": "user",
+      "content": "token_bucket\nclass TokenBucket: allow(n) consumes n tokens refilled at a fixed rate, else returns False.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code."
+     }
+    ],
+    "max_tokens": 400,
+    "temperature": 0,
+    "top_p": 1,
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "thinking": false,
+     "thinking_mode": "disabled"
+    },
+    "min_tokens": 400,
+    "ignore_eos": true,
+    "stop": []
+   }
+  ],
+  "json/1": [
+   {
+    "model": "MODEL",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array."
+     }
+    ],
+    "max_tokens": 400,
+    "temperature": 0,
+    "top_p": 1,
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "thinking": false,
+     "thinking_mode": "disabled"
+    },
+    "min_tokens": 400,
+    "ignore_eos": true,
+    "stop": []
+   }
+  ],
+  "json/4": [
+   {
+    "model": "MODEL",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 1/4)"
+     }
+    ],
+    "max_tokens": 400,
+    "temperature": 0,
+    "top_p": 1,
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "thinking": false,
+     "thinking_mode": "disabled"
+    },
+    "min_tokens": 400,
+    "ignore_eos": true,
+    "stop": []
+   },
+   {
+    "model": "MODEL",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 2/4)"
+     }
+    ],
+    "max_tokens": 400,
+    "temperature": 0,
+    "top_p": 1,
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "thinking": false,
+     "thinking_mode": "disabled"
+    },
+    "min_tokens": 400,
+    "ignore_eos": true,
+    "stop": []
+   },
+   {
+    "model": "MODEL",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 3/4)"
+     }
+    ],
+    "max_tokens": 400,
+    "temperature": 0,
+    "top_p": 1,
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "thinking": false,
+     "thinking_mode": "disabled"
+    },
+    "min_tokens": 400,
+    "ignore_eos": true,
+    "stop": []
+   },
+   {
+    "model": "MODEL",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Emit only a JSON array of fake GPU metrics rows. Each object needs host, gpuIndex, utilPct, tempC, powerW, memUsedMb. Invent many rows. No markdown. Keep expanding the array. (stream 4/4)"
+     }
+    ],
+    "max_tokens": 400,
+    "temperature": 0,
+    "top_p": 1,
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    },
+    "chat_template_kwargs": {
+     "enable_thinking": false,
+     "thinking": false,
+     "thinking_mode": "disabled"
+    },
+    "min_tokens": 400,
+    "ignore_eos": true,
+    "stop": []
+   }
+  ]
+ },
+ "prefill_body": {
+  "model": "MODEL",
+  "messages": [
+   {
+    "role": "user",
+    "content": "[prefill-bench SALT]\nIgnore the filler below. Reply with the single word OK.\n by one that these time they as were we we from would her was you of on is your how what is is on about have into can word like with up said of there if other not on so can and there them for out had into this but this or like your other by how up what be in have it on be not the when his he up there word do to the this said for be said can his you if so their about some she make there one or an that some had this with him all be up use like not are up all each was so his that said them many other one her not all her up up her make have use with other as each this on can were use your she we by is as from they and when so word word each so have out when had time it her have or she by so do are many there the there on said but their them some use if we word many which do is some have as is is is like is of she about when these have is these was up word they you if if what when as that it one up into or at you so use these were about so one these was their word when into there by as that her we all was which in to this their what which word is we other do he at she all not some to do one use of as but they him in not many these are his when was have as other with will in be if when or when were like these to their them this how when all not up into their them you each had each not it with at said each in but with but is from all if and then not her not you these make other up will many him what will by there is about how will then is by time will it he he you have their how was word do would some do some his her in at their you and had an if on when can you have so would by as some at these do by this one these not if by we time about have will the will other have it had each on how be would do this do what by if him when like many there were the can he do she then can said he or each which make be when she then would an was do with we these with his had their will from we in an the an have time what do to make when an it had one but she for or were to word an they it time use into like had with can some if not use time were he word them or if an can as into many all for out be said word her will as then him or will they in their will if on had make at it word that these like have do were of these with up him by to they other said not one the many will not they they for his all which make there her will like from with have like for in other out some all this she would one many all which with would is will one we with can on in each not which to other is was as to to we said his do from that use as to do her is but an many as up other with one had time how that about how which use many they your that in up will for of not her you was up she use he had make word he or all they the at so an on by and of that make him this them these one is an then she use they we is all as one had had you each about so how which up some time your at do on like your some the make and is had to to for by these so on your by many her your as him use if she what as about that then from your not not out use of an would were of can this have out so but other is about like were they is by his like but with from in the on some we about are we the will would about his like but other about your time one was to can said she with in she like like with him do can have they will use is but if out would were about from out make an will for many these them their as these his he like time there have which she said be his an had in are about not have at we but up we into was he these had this or of and but your your make were will that an with out make her you you the an many so not on what to an of would were have that other up it how it had the the which from in his how will their other this this use you to at what these will your he as will out can was his this this out on was use with this is make time her was were there one many you him have by if how it was but what will were for have his other each you their was what with these said from these time be all all when of if some your in the by you the be to by him there use would when in her when on would were how with but were how them do his into of at there use how about at she we at she you be time his these time she were were\nReply OK."
+   }
+  ],
+  "max_tokens": 8,
+  "temperature": 0,
+  "top_p": 1,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  },
+  "chat_template_kwargs": {
+   "enable_thinking": false,
+   "thinking": false,
+   "thinking_mode": "disabled"
+  }
+ },
+ "code_warmup_prompt": "warmup_noop\ndef warmup_noop(x): return x unchanged.\nOutput only Python source. No comments, no docstrings, no markdown fences. Then add tests and the helpers this needs. Keep writing code."
+}
