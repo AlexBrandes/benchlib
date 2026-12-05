@@ -265,6 +265,10 @@ def _split(raw: str | None) -> list[str] | None:
 
 def _validate_run_args(args, p, target) -> str:
     """Reject inconsistent options; returns the run's purpose."""
+    if args.target not in plugins.targets():
+        p.error(f"unknown --target {args.target!r} (known: "
+                f"{', '.join(sorted(plugins.targets()))}); a plugin's targets need "
+                "the plugin loaded (BENCHLIB_PLUGINS or an installed entry point)")
     if args.prompt_namespace is not None and args.wclass != "ladder":
         p.error("--prompt-namespace requires --class ladder")
     if ((args.timing_mode or args.server_settings or args.contention)

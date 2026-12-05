@@ -255,7 +255,7 @@ Then pass `--host rig-a` or export `BENCHLIB_HOST_ID=rig-a`.
 
 ## Plugins
 
-Environment-specific integrations—reverse proxies, cluster schedulers, exclusive GPU leases, private registries, custom aliases, or extra CLI commands—belong in plugins rather than the core package. `benchlib` discovers plugins from `benchlib.site`, the `BENCHLIB_PLUGINS` environment variable, and installed `benchlib.plugins` entry points.
+Environment-specific integrations—reverse proxies, cluster schedulers, exclusive GPU leases, private registries, custom aliases, or extra CLI commands—belong in plugins rather than the core package. `benchlib` discovers plugins from the `BENCHLIB_PLUGINS` environment variable and installed `benchlib.plugins` entry points.
 
 See [docs/plugins.md](docs/plugins.md) for the `Target` protocol, full hook reference, and a starter example.
 

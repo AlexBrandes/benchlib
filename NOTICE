@@ -1,12 +1,14 @@
 benchlib is MIT-licensed; see LICENSE. It includes or ports the following work,
-each under its own terms. Apache-2.0 material keeps its license; the full text
-is in LICENSE-APACHE-2.0 and in each vendored directory.
+each under its own terms. Apache-2.0 material keeps its license: vendored
+directories carry their upstream license file, and sparkDash's is in
+licenses/sparkDash.LICENSE.
 
 Protocol
 - sparkDash (https://github.com/MiaAI-Lab/sparkDash), Apache-2.0. The decode
   and prefill benchmark protocol in benchlib/workloads/sparkdash_protocol.py
   (prompts, request bodies, warm-ups, repeat counts and rate formulas) is
-  ported from commit 3e6d4ef and stays under Apache-2.0.
+  ported from commit 3e6d4ef and stays under Apache-2.0
+  (licenses/sparkDash.LICENSE, copied from that commit).
 
 Vendored code and data (benchlib/vendor/, each with SOURCE.md and its license)
 - IFEval reference implementation (google-research), Apache-2.0: ifeval/.

@@ -8,9 +8,8 @@
 
 Plugins load once on first use in this order (later plugins override earlier ones when keys collide):
 
-1. **`benchlib.site`**: An optional local package placed alongside `benchlib` (useful for internal monorepos; excluded from public releases).
-2. **`BENCHLIB_PLUGINS`**: A comma-separated list of importable Python module names in the environment.
-3. **Distribution entry points**: Any installed package declaring an entry point under the `benchlib.plugins` group:
+1. **`BENCHLIB_PLUGINS`**: A comma-separated list of importable Python module names in the environment.
+2. **Distribution entry points**: Any installed package declaring an entry point under the `benchlib.plugins` group:
 
    ```toml
    [project.entry-points."benchlib.plugins"]

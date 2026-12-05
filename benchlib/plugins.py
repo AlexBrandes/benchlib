@@ -34,9 +34,8 @@ that defines any of these optional attributes:
 ``add_fidelity_commands(sub)`` extra ``benchlib.fidelity`` commands (set
                             ``plugin_run`` as the parser default).
 
-Plugins are loaded once, in this order: the optional ``benchlib.site`` module
-(a local, unpublished plugin next to the package), the comma-separated module
-names in ``BENCHLIB_PLUGINS``, and installed distributions' entry points in the
+Plugins are loaded once, in this order: the comma-separated module names in
+``BENCHLIB_PLUGINS``, then installed distributions' entry points in the
 ``benchlib.plugins`` group.
 """
 from __future__ import annotations
@@ -49,18 +48,8 @@ __all__ = ["loaded", "hooks", "first", "merged", "targets", "reset"]
 
 ENV_PLUGINS = "BENCHLIB_PLUGINS"
 ENTRY_POINT_GROUP = "benchlib.plugins"
-SITE_MODULE = "benchlib.site"
 
 _LOADED: list[ModuleType] | None = None
-
-
-def _import_site() -> ModuleType | None:
-    try:
-        return importlib.import_module(SITE_MODULE)
-    except ModuleNotFoundError as exc:
-        if exc.name != SITE_MODULE:   # the site module exists but is broken
-            raise
-        return None
 
 
 def _entry_point_modules() -> list[ModuleType]:
@@ -80,9 +69,6 @@ def loaded() -> list[ModuleType]:
     global _LOADED
     if _LOADED is None:
         mods: list[ModuleType] = []
-        site = _import_site()
-        if site is not None:
-            mods.append(site)
         for name in (os.environ.get(ENV_PLUGINS) or "").split(","):
             if name.strip():
                 mods.append(importlib.import_module(name.strip()))
