@@ -224,6 +224,22 @@ class TestPublicFailures(unittest.TestCase):
         self.assertIn('"mtp": true', text)
         self.assertIn('"mtp_depth": 3', text)
 
+    def test_omlx_provenance_names_adaptive_mtp(self):
+        from benchlib.report import provenance_line
+        text = provenance_line({
+            "engine_json": {"name": "omlx"},
+            "settings_json": {"spec": {"method": "mtp", "depth": "adaptive"}}})
+        self.assertIn("engine `omlx`", text)
+        self.assertIn("speculative decoding: mtp (adaptive depth)", text)
+        text = provenance_line({
+            "engine_json": {"name": "omlx"},
+            "settings_json": {"server": {"version": "0.8.5"},
+                              "spec": {"method": "mtp", "depth": "adaptive"}}})
+        self.assertIn("engine `omlx 0.8.5`", text)
+        text = provenance_line({"settings_json": {"spec": {
+            "method": "mtp", "depth": "adaptive", "max_depth": 4}}})
+        self.assertIn("speculative decoding: mtp (adaptive depth up to 4)", text)
+
 
 if __name__ == "__main__":
     unittest.main()

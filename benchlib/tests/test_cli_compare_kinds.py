@@ -236,3 +236,25 @@ class TestCompareKinds(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SparkdashPairingTest(unittest.TestCase):
+    """sparkdash cells pair by phase and decode kind taken from the cell id."""
+
+    def test_sparkdash_cells_get_distinct_keys(self):
+        from benchlib.core.compare import _pair_key
+        rows = []
+        for cid, bucket, conc in (("decode.code.c1", "short", 1), ("decode.json.c1", "short", 1),
+                                  ("decode.code.c2", "short", 2), ("prefill.4k", "4k", 1),
+                                  ("depth-decode.4k", "4k", 1)):
+            rows.append({"cell_id": cid, "cell_json": json.dumps({"plan": {"cell_id": cid}}),
+                         "cache_state": "cold", "context_bucket": bucket,
+                         "concurrency": conc, "rep_index": 0})
+        keys = [_pair_key(r) for r in rows]
+        self.assertEqual(len(set(keys)), len(keys))
+        self.assertEqual(keys[0][0], "decode.code")
+        self.assertEqual(keys[3][0], "prefill")
+
+
+if __name__ == "__main__":
+    unittest.main()

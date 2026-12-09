@@ -695,7 +695,9 @@ def gate_contention(contention_receipt, workload_class):
     if peers is None and quiet is None:
         return False, "contention receipt has no peer_processes/quiet field"
     if peers:
-        return False, f"peer processes in rep window: {peers!r}"
+        cmds = (_attr(contention_receipt, "extra", None) or {}).get("peer_commands") or {}
+        named = [f"{p} ({cmds[str(p)]})" if str(p) in cmds else p for p in peers]
+        return False, f"peer processes in rep window: {named!r}"
     if quiet is False:
         return False, "contention receipt reports not quiet"
     return True, "quiet window"

@@ -196,6 +196,46 @@ class ModelSettingsTest(unittest.TestCase):
         with self.assertRaisesRegex(OmlxError, "not found"):
             t.get_model_settings("missing")
 
+    def test_settings_receipt_derives_spec_and_version(self):
+        models = {"models": [{"id": "deepseek-v4-flash",
+                              "settings": {"mtp_enabled": True,
+                                           "mtp_fixed_depth": None,
+                                           "dflash_enabled": False}}]}
+        t, _ = make_target({("GET", "/admin/api/models"): lambda *a: ok(models),
+                            ("GET", "/api/status"): lambda *a: ok({"version": "0.8.5"})})
+        settings, source = t.settings_receipt()
+        self.assertEqual(source, "omlx-model-settings")
+        self.assertEqual(settings["spec"], {"method": "mtp", "depth": "adaptive"})
+        self.assertEqual(settings["spec_arms"], ["mtp"])
+        self.assertEqual(settings["server"], {"version": "0.8.5"})
+
+    def test_settings_receipt_without_status_or_spec(self):
+        models = {"models": [{"id": "deepseek-v4-flash",
+                              "settings": {"mtp_enabled": False}}]}
+        t, _ = make_target({("GET", "/admin/api/models"): lambda *a: ok(models)})
+        settings, _ = t.settings_receipt()
+        self.assertEqual(settings["spec"], {})
+        self.assertEqual(settings["spec_arms"], [])
+        self.assertNotIn("server", settings)
+
+    def test_omlx_spec_methods(self):
+        from benchlib.adapters.omlx import omlx_spec
+        self.assertEqual(omlx_spec({"mtp_enabled": True, "mtp_fixed_depth": 3}),
+                         {"method": "mtp", "num_speculative_tokens": 3})
+        self.assertEqual(omlx_spec({"mtp_enabled": True, "mtp_adaptive_max_depth": 4}),
+                         {"method": "mtp", "depth": "adaptive", "max_depth": 4})
+        self.assertEqual(omlx_spec({"vlm_mtp_enabled": True, "vlm_mtp_draft_model": "d",
+                                    "vlm_mtp_draft_block_size": 3}),
+                         {"method": "mtp", "model": "d", "num_speculative_tokens": 3})
+        self.assertEqual(omlx_spec({"dflash_enabled": True, "dflash_draft_model": "z",
+                                    "mtp_enabled": True}),
+                         {"method": "dflash", "model": "z"})
+        self.assertEqual(omlx_spec({}), {})
+
+    def test_engine_url_is_the_engine(self):
+        t, _ = make_target({})
+        self.assertEqual(t.engine_url(), "http://omlx.test:8000")
+
     def test_seed_sends_minimal_request_and_returns_receipt(self):
         t, tr = make_target({("POST", "/v1/chat/completions"):
                              lambda *a: ok(CHAT_REPLY)})

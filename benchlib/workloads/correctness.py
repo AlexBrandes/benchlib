@@ -327,7 +327,8 @@ def _short_prompt(run, target, model, ref, cells, samples, summary,
     if weights_change:
         # A requantized model: agreement is reported above; the gate is the
         # paragraph NLL against the control (longest probe per offset).
-        _nll_gate(ref, logprobs, cells, summary)
+        _nll_gate(ref, logprobs, cells, summary,
+                  report_only="weights-change-nll" in report_only)
         return
     if frac > WORKLOAD.slos["early_divergence_max_fraction"]:
         for c in cells:
@@ -338,9 +339,11 @@ def _short_prompt(run, target, model, ref, cells, samples, summary,
                     f"on {len(early)}/{len(probes)} short probes")
 
 
-def _nll_gate(ref, logprobs, cells, summary):
+def _nll_gate(ref, logprobs, cells, summary, report_only=False):
     """--weights-change: mean NLL of the short-probe paragraph, longest probe
-    per offset, against the reference run's prompt logprobs."""
+    per offset, against the reference run's prompt logprobs. ``report_only``
+    (``--report-only weights-change-nll``): measured and recorded, not gated —
+    for a requantization whose quality a fidelity-v1 receipt judges instead."""
     mine = theirs = 0.0
     count = 0
     probes = []
@@ -366,6 +369,11 @@ def _nll_gate(ref, logprobs, cells, summary):
         "nll_per_token": mine / count if count else None,
         "reference_nll_per_token": theirs / count if count else None,
         "nll_ratio": ratio, "max_ratio": limit}
+    if report_only and ratio is not None:   # no reference: still fails closed below
+        summary["short_prompt"]["weights_change"]["report_only"] = True
+        summary["short_prompt"]["weights_change"]["exceeded"] = bool(
+            ratio is not None and ratio > limit)
+        return
     if ratio is None:
         reason = ("--weights-change needs a reference run with prompt logprobs "
                   "for the short-probe paragraph")
@@ -730,9 +738,11 @@ def run(workload, target, store, args) -> Any:
     t0 = time.monotonic()
     weights_change = bool(opt(args, "weights_change"))
     report_only = tuple(x for x in (opt(args, "report_only") or "").split(",") if x)
-    unknown = set(report_only) - {"prefix-consistency"}
+    unknown = set(report_only) - {"prefix-consistency", "weights-change-nll"}
     if unknown:
         raise ValueError(f"correctness: unknown --report-only checks {sorted(unknown)}")
+    if "weights-change-nll" in report_only and not weights_change:
+        raise ValueError("correctness: --report-only weights-change-nll needs --weights-change")
     for x in report_only:
         run.notes.append(f"report-only:{x}")
     if weights_change:

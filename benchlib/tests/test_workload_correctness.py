@@ -505,6 +505,30 @@ class TestWeightsChange(CorrectnessBase):
             self.assertIn("limit 1.05x", c["invalid_reason"])
         self.assert_all_valid(receipt, "agree.")
 
+    def test_nll_report_only_records_without_gating(self):
+        ref = self.reference()
+        code, receipt, _ = self.run_cli(FakeEngine(lp_scale=1.2),
+                                        "--reference-run", ref, "--weights-change",
+                                        "--report-only", "weights-change-nll")
+        self.assertEqual(code, 0, receipt["summary"]["invalid_cells"])
+        wc = receipt["summary"]["short_prompt"]["weights_change"]
+        self.assertAlmostEqual(wc["nll_ratio"], 1.2, places=6)
+        self.assertTrue(wc["report_only"])
+        self.assertTrue(wc["exceeded"])
+
+    def test_nll_report_only_without_reference_still_fails_closed(self):
+        code, receipt, _ = self.run_cli(FakeEngine(), "--weights-change",
+                                        "--report-only", "weights-change-nll")
+        self.assertEqual(code, 2)
+        for c in self.cells(receipt, "short.").values():
+            self.assertIn("needs a reference run", c["invalid_reason"])
+
+    def test_nll_report_only_needs_weights_change(self):
+        ref = self.reference()
+        with self.assertRaises(ValueError):
+            self.run_cli(FakeEngine(), "--reference-run", ref,
+                         "--report-only", "weights-change-nll")
+
     def test_weights_change_without_reference_fails_closed(self):
         code, receipt, _ = self.run_cli(FakeEngine(), "--weights-change")
         self.assertEqual(code, 2)

@@ -300,8 +300,10 @@ def own_ancestry() -> frozenset:
 
 
 def _ps_snapshot(ps_bin: str, pattern: re.Pattern, ours: set[int],
-                 exempt=frozenset()) -> dict[int, float]:
-    """{pid: cpu_seconds} for foreign model processes visible in one ps run."""
+                 exempt=frozenset(), names: dict | None = None) -> dict[int, float]:
+    """{pid: cpu_seconds} for foreign model processes visible in one ps run
+    (``names``, when given, receives {pid: matched command} so a failing
+    receipt says what the peer was)."""
     name_col = "args" if sys.platform.startswith("linux") else "comm"
     out = subprocess.run(
         # -ww: never cut long (virtualenv/container) command lines at 80 columns.
@@ -330,6 +332,8 @@ def _ps_snapshot(ps_bin: str, pattern: re.Pattern, ours: set[int],
         if secs is None:
             continue
         snap[pid] = snap.get(pid, 0.0) + secs
+        if names is not None:
+            names[pid] = cols[2][:200]
     return snap
 
 
@@ -352,14 +356,15 @@ def local_detector(ours=(), window_s: float = 1.0, interval_s: float | None = No
     ours_set = {int(p) for p in ours}
     exempt_fn = exempt if callable(exempt) else (lambda: exempt)
     exempt_start = {int(p) for p in exempt_fn()}
-    start = _ps_snapshot(ps_bin, pattern, ours_set, exempt_start)
+    names: dict = {}
+    start = _ps_snapshot(ps_bin, pattern, ours_set, exempt_start, names)
     t0 = time.monotonic()
     if interval_s is not None:
         sleep(interval_s)
     else:
         sleep(window_s)
     exempt_end = {int(p) for p in exempt_fn()}
-    end = _ps_snapshot(ps_bin, pattern, ours_set, exempt_end)
+    end = _ps_snapshot(ps_bin, pattern, ours_set, exempt_end, names)
     window = time.monotonic() - t0
     peers = sorted(set(start) | set(end))
     delta = 0.0
@@ -374,7 +379,8 @@ def local_detector(ours=(), window_s: float = 1.0, interval_s: float | None = No
         source="local-ps-cputime",
         window_s=window,
         extra={"fresh_pids": fresh, "quiet_eps": quiet_eps,
-               "exempt_pids": sorted(exempt_start | exempt_end)},
+               "exempt_pids": sorted(exempt_start | exempt_end),
+               "peer_commands": {str(p): names[p] for p in peers if p in names}},
     )
     return receipt
 

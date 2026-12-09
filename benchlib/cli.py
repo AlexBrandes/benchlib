@@ -10,10 +10,13 @@ Exit codes: 0 valid / completed; 2 invalid-or-stop run; 3 doctor failure.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import importlib
 import json
 import os
+import signal
 import sys
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -181,7 +184,9 @@ def _build_run_parser() -> argparse.ArgumentParser:
                         "NLL must stay within the class limit of the reference's")
     c.add_argument("--report-only", default=None, metavar="CHECKS",
                    help="comma list of checks reported instead of gated "
-                        "(only 'prefix-consistency')")
+                        "('prefix-consistency'; 'weights-change-nll' with "
+                        "--weights-change, when a fidelity-v1 receipt judges "
+                        "the new weights)")
     c.add_argument("--leak-check", action="store_true",
                    help="probe outputs must not depend on the previous request")
     c.add_argument("--long-prompt", type=int, default=None, metavar="TOKENS",
@@ -371,6 +376,30 @@ def _render_run(doc: dict) -> str:
     return "\n".join(lines)
 
 
+def _term_raises():
+    """Make SIGTERM raise SystemExit in the main thread; returns the undo."""
+    if threading.current_thread() is not threading.main_thread():
+        return lambda: None
+    def _term(signum, _frame):
+        raise SystemExit(f"signal {signum}")
+    prev = signal.signal(signal.SIGTERM, _term)
+    return lambda: signal.signal(signal.SIGTERM, prev)
+
+
+@contextlib.contextmanager
+def _signals_deferred():
+    """Ignore SIGINT/SIGTERM for the duration (main thread only)."""
+    if threading.current_thread() is not threading.main_thread():
+        yield
+        return
+    prev = {sig: signal.signal(sig, signal.SIG_IGN) for sig in (signal.SIGINT, signal.SIGTERM)}
+    try:
+        yield
+    finally:
+        for sig, h in prev.items():
+            signal.signal(sig, h)
+
+
 def run(argv=None, *, target=None) -> int:
     """Plan and execute one benchmark run; prints the finalized verdict.
 
@@ -384,6 +413,10 @@ def run(argv=None, *, target=None) -> int:
     cls = resolve_class(args.wclass)
     store = None
     shared = target is not None
+    # SIGTERM (a supervisor stopping the run) must unwind through `finally` so
+    # the target releases what it holds (a gateway lease otherwise stays
+    # stranded until its TTL); the default action would exit at once.
+    restore_term = _term_raises()
     try:
         if not shared:
             target = _open_run_target(args)
@@ -395,10 +428,12 @@ def run(argv=None, *, target=None) -> int:
         if store is not None:
             store.close()
         if not shared and target is not None and hasattr(target, "close"):
-            try:
-                target.close()
-            except Exception:  # noqa: BLE001 - closing must not mask the result
-                pass
+            with _signals_deferred():     # a second Ctrl-C / SIGTERM must not cut the release short
+                try:
+                    target.close()
+                except Exception:  # noqa: BLE001 - closing must not mask the result
+                    pass
+        restore_term()
     if result.verdict is None:
         result.verdict = "not-run"  # a dry run never executes
     _emit({"run_id": result.run_id, "verdict": result.verdict,

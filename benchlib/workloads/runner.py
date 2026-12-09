@@ -33,6 +33,7 @@ from pathlib import Path
 from benchlib.core import host as host_mod
 from benchlib.corpus import builder as corpus_builder
 from benchlib.core import protocol, provenance, timing
+from benchlib.core.cache_state import salt_prefix
 from benchlib.core.contention import memory_priced_skip
 from benchlib.core.model import (
     Cell,
@@ -289,13 +290,30 @@ def specmix_payload(fixture, salt: str) -> dict:
                     repaired += 1
             fixed.append({**call, "function": fn})
         m["tool_calls"] = fixed
-    nonce = f"[benchlib-nonce:{salt}]\n\n"
+    # Digest-first nonce (salt_prefix): the salt opens with the run id shared
+    # by every cell, so a raw salt would keep the first tokens identical.
     if messages and messages[0].get("role") == "system":
-        messages[0]["content"] = nonce + str(messages[0].get("content") or "")
+        messages[0]["content"] = salt_prefix(
+            "\n" + str(messages[0].get("content") or ""), salt)
     else:
-        messages.insert(0, {"role": "system", "content": nonce.strip()})
+        messages.insert(0, {"role": "system",
+                            "content": salt_prefix("", salt).strip()})
     options = {k: req[k] for k in ("tools", "chat_template_kwargs")
                if k in req}
+    if options.get("tools"):
+        # Chat templates may render the tools block BEFORE the request's own
+        # system message (Qwen4: a "Reasoning effort is set to ..." system
+        # turn carries the tools, ~620 tokens, and the request's system
+        # message follows it), so a nonce only in the system message left
+        # the template preamble + tools shared by every cold request: one
+        # 512-token cache block hit on every cold request. The
+        # first tool's description carries the nonce too, which puts it
+        # within the first ~60 rendered tokens on such templates.
+        tools = [dict(t) for t in options["tools"]]
+        fn = dict(tools[0].get("function") or {})
+        fn["description"] = salt_prefix(str(fn.get("description") or ""), salt)
+        tools[0] = {**tools[0], "function": fn}
+        options["tools"] = tools
     prompt = _json.dumps({"messages": messages, **options},
                          sort_keys=True, ensure_ascii=False)
     return {"messages": messages, "request_options": options,

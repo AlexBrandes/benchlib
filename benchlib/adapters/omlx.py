@@ -60,6 +60,39 @@ class OmlxError(TargetError):
     """Any oMLX request failure. Messages are always redacted."""
 
 
+def omlx_spec(settings: dict) -> dict:
+    """The ``spec`` block (same shape as ``derive_spec``) for one model's oMLX
+    settings. oMLX sets speculative decoding per model, not by launch flag:
+    ``dflash_enabled`` (a DFlash draft model), ``vlm_mtp_enabled`` (an external
+    MTP draft model) or ``mtp_enabled`` (the checkpoint's own MTP head; depth
+    fixed by ``mtp_fixed_depth``, otherwise adaptive). Empty when off."""
+    s = settings or {}
+    if s.get("dflash_enabled"):
+        spec = {"method": "dflash"}
+        if s.get("dflash_draft_model"):
+            spec["model"] = s["dflash_draft_model"]
+        if s.get("dflash_block_size"):
+            spec["block_size"] = s["dflash_block_size"]
+        return spec
+    if s.get("vlm_mtp_enabled"):
+        spec = {"method": "mtp"}
+        if s.get("vlm_mtp_draft_model"):
+            spec["model"] = s["vlm_mtp_draft_model"]
+        if s.get("vlm_mtp_draft_block_size"):
+            spec["num_speculative_tokens"] = s["vlm_mtp_draft_block_size"]
+        return spec
+    if s.get("mtp_enabled"):
+        spec = {"method": "mtp"}
+        if s.get("mtp_fixed_depth"):
+            spec["num_speculative_tokens"] = s["mtp_fixed_depth"]
+        else:
+            spec["depth"] = "adaptive"
+            if s.get("mtp_adaptive_max_depth"):
+                spec["max_depth"] = s["mtp_adaptive_max_depth"]
+        return spec
+    return {}
+
+
 class OmlxTarget(HttpTarget):
     """Direct oMLX target (Target + CacheController duck types)."""
 
@@ -228,13 +261,29 @@ class OmlxTarget(HttpTarget):
     def settings_receipt(self) -> tuple[dict | None, str]:
         """Automatic config capture: the engine's model-settings read-back
         (``/admin/api/models`` entries' ``settings``) — sampling defaults,
-        spec/paged-KV knobs as the ENGINE itself reports them. Unavailable
-        (model not loaded, engine down) ⇒ provenance debt, never fatal."""
+        spec/paged-KV knobs as the ENGINE itself reports them — plus the
+        ``spec`` block derived from them and the server version from
+        ``/api/status``. Unavailable (model not loaded, engine down) ⇒
+        provenance debt, never fatal."""
         try:
             settings = self.get_model_settings(self.model)
         except Exception as exc:  # noqa: BLE001 — capture never blocks a run
             return None, f"omlx model settings unavailable: {type(exc).__name__}: {exc}"
-        return {"model_settings": settings}, "omlx-model-settings"
+        spec = omlx_spec(settings)
+        receipt = {"model_settings": settings, "spec": spec,
+                   "spec_arms": [spec["method"]] if spec else []}
+        try:
+            status = self._json(self._request("GET", "/api/status"))
+            if isinstance(status, dict) and status.get("version"):
+                receipt["server"] = {"version": str(status["version"])}
+        except Exception:  # noqa: BLE001 — the version is optional provenance
+            pass
+        return receipt, "omlx-model-settings"
+
+    def engine_url(self) -> str:
+        """The oMLX OpenAI endpoint itself (sparkdash measures the engine
+        directly; the caller holds the Mac exclusive lease)."""
+        return self.url
 
     def close(self) -> dict:
         self._last_usage = None

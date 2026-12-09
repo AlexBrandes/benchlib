@@ -129,6 +129,31 @@ class ToolArgumentsSanitizeTest(unittest.TestCase):
         self.assertEqual(req["messages"][1]["tool_calls"][0]["function"]
                          ["arguments"], bad)
 
+    def test_nonce_leads_system_message_and_first_tool(self):
+        # Qwen4 renders a reasoning-effort system turn carrying the tools
+        # before the request's system message: a system-only nonce left ~620
+        # shared tokens ahead of it, so cold cells hit one 512-token block.
+        from benchlib import workloads
+        tools = [{"type": "function", "function": {"name": "read", "description": "Read."}},
+                 {"type": "function", "function": {"name": "bash", "description": "Run."}}]
+        req = {"messages": [{"role": "system", "content": "Agent."},
+                            {"role": "user", "content": "go"}], "tools": tools}
+        fixture = mock.Mock(fixture_id="f")
+        with mock.patch.object(specmix, "request_of", return_value=req):
+            a = workloads.specmix_payload(fixture, "run:cell1:cold")
+            b = workloads.specmix_payload(fixture, "run:cell2:cold")
+        for p in (a, b):
+            self.assertTrue(p["messages"][0]["content"].startswith("[benchlib-nonce:"))
+            self.assertTrue(p["messages"][0]["content"].endswith("Agent."))
+            d0 = p["request_options"]["tools"][0]["function"]["description"]
+            self.assertTrue(d0.startswith("[benchlib-nonce:") and d0.endswith("Read."))
+            self.assertEqual(p["request_options"]["tools"][1], tools[1])
+        # digest first: the two salts differ right after the marker
+        da = a["request_options"]["tools"][0]["function"]["description"]
+        db = b["request_options"]["tools"][0]["function"]["description"]
+        self.assertNotEqual(da[:len("[benchlib-nonce:") + 12], db[:len("[benchlib-nonce:") + 12])
+        self.assertEqual(tools[0]["function"]["description"], "Read.")   # not mutated
+
 
 class ClassifyOutputTest(unittest.TestCase):
     def test_kind_is_the_largest_generated_share(self):
@@ -250,7 +275,15 @@ class ContentKindLadderTest(unittest.TestCase):
             self.assertEqual(cell["messages"][0]["role"], "system")
             self.assertIn("[benchlib-nonce:", cell["messages"][0]["content"])
             opts = cell["request_options"]
-            self.assertEqual(opts["tools"], specmix.STANDARD_TOOLS)
+            # the first tool's description carries the nonce (templates may
+            # render tools before the system message); otherwise unchanged
+            first = opts["tools"][0]["function"]
+            want = specmix.STANDARD_TOOLS[0]["function"]
+            self.assertTrue(first["description"].startswith("[benchlib-nonce:"))
+            self.assertTrue(first["description"].endswith(want["description"]))
+            self.assertEqual({k: v for k, v in first.items() if k != "description"},
+                             {k: v for k, v in want.items() if k != "description"})
+            self.assertEqual(opts["tools"][1:], specmix.STANDARD_TOOLS[1:])
             self.assertEqual(opts["chat_template_kwargs"]["enable_thinking"],
                              cell["content_kind"] == "reasoning")
         # reps rotate through each (bucket, kind) pool

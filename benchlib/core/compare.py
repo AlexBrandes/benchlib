@@ -64,7 +64,19 @@ def _cell_kind(row) -> str:
         blob = json.loads(row.get("cell_json") or "{}")
     except (TypeError, ValueError):
         blob = {}
-    return str(blob.get("content_kind") or blob.get("tier") or "docqa")
+    kind = blob.get("content_kind") or blob.get("tier")
+    if kind:
+        return str(kind)
+    # sparkdash cells carry their phase and decode kind only in the cell id
+    # (decode.<kind>.c<N>, prefill.<size>, depth-decode.<size>); without them
+    # every decode kind and both long-context phases share one key.
+    cell_id = str(row.get("cell_id") or "")
+    phase, _, rest = cell_id.partition(".")
+    if phase == "decode" and rest:
+        return "decode." + rest.split(".")[0]
+    if phase in ("prefill", "depth-decode"):
+        return phase
+    return "docqa"
 
 
 def _run_workload(store, run_id: str) -> tuple:

@@ -194,6 +194,9 @@ def provenance_line(run_row: dict) -> str:
     drafts = spec.get("num_speculative_tokens")
     if spec.get("method"):
         spec_txt = spec["method"] + (f" {drafts} draft tokens" if drafts else "")
+        if not drafts and spec.get("depth"):
+            spec_txt += f" ({spec['depth']} depth"
+            spec_txt += f" up to {spec['max_depth']})" if spec.get("max_depth") else ")"
     elif spec:
         spec_txt = _json.dumps(spec, sort_keys=True)
     else:
@@ -209,7 +212,8 @@ def provenance_line(run_row: dict) -> str:
     if image:
         parts.append(f"image `{image}`")
     else:
-        name = " ".join(str(x) for x in (engine.get("name"), engine.get("revision")) if x)
+        revision = engine.get("revision") or (settings.get("server") or {}).get("version")
+        name = " ".join(str(x) for x in (engine.get("name"), revision) if x)
         if name:
             parts.append(f"engine `{name}`")
     if settings.get("container"):

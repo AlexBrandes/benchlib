@@ -144,6 +144,8 @@ def plugin(scorer: str):
 MODES = ("completion", "chat")
 DEFAULT_CONCURRENCY = 8
 REQUEST_TIMEOUT_S = 600.0
+#: context-window probe: client timeout floor in prompt tokens per second
+WINDOW_MIN_PREFILL_TPS = 200.0
 #: Slowest decode rate a long thinking-mode reply is allowed before its
 #: request times out (one stream of several, sampled, on a slow host).
 CHAT_MIN_TOKENS_PER_S = 8.0
@@ -415,7 +417,7 @@ def _chat_temperature(policy) -> float:
     return float(((policy or {}).get("sampling") or {}).get("temperature", 0.0))
 
 
-def _post(target, path: str, body: dict, policy=None) -> dict:
+def _post(target, path: str, body: dict, policy=None, timeout_s: float | None = None) -> dict:
     chat_policy = policy if path == "/v1/chat/completions" else None
     if chat_policy:
         body = {**body, **(chat_policy.get("sampling") or {}),
@@ -426,7 +428,7 @@ def _post(target, path: str, body: dict, policy=None) -> dict:
     try:
         timeout = (max(REQUEST_TIMEOUT_S, getattr(target, "timeout_s", 0) or 0,
                        body["max_tokens"] / CHAT_MIN_TOKENS_PER_S)
-                   if chat_policy else REQUEST_TIMEOUT_S)
+                   if chat_policy else max(REQUEST_TIMEOUT_S, timeout_s or 0))
         status, out = target.raw_post(path, body, timeout=timeout)
     except Exception as exc:  # noqa: BLE001 — recorded per item
         status, out = None, f"{type(exc).__name__}: {exc}"
@@ -721,9 +723,12 @@ def _run_context_window(run, target, model, cells, samples):
     probes = [("fits", window - 1, 200), ("over", window, 400)]
     rows = []
     for name, n, expect in probes:
+        # the "fits" probe prefills the whole window: a fixed client timeout
+        # fails long windows on slower engines (1M tokens at ~500 tok/s is
+        # ~35 min), so it scales with the prompt (floor WINDOW_MIN_PREFILL_TPS)
         res = _post(target, "/v1/completions", {
             "model": model, "prompt": ids[:n], "max_tokens": 1,
-            "temperature": 0.0})
+            "temperature": 0.0}, timeout_s=n / WINDOW_MIN_PREFILL_TPS)
         ok = res["status"] == expect and (expect != 200
                                           or (res["completion_tokens"] or 0) >= 1)
         scored = {"ok": ok, "prompt_tokens": n, "expected_status": expect,
@@ -740,6 +745,7 @@ def _run_context_window(run, target, model, cells, samples):
     return {"measure": _summary(rows)}, {"max_model_len": window,
                                          "probes": [{"prompt_tokens": n,
                                                      "max_tokens": 1,
+                                                     "timeout_s": max(REQUEST_TIMEOUT_S, n / WINDOW_MIN_PREFILL_TPS),
                                                      "expected_status": e}
                                                     for _, n, e in probes]}
 
